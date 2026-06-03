@@ -1,0 +1,593 @@
+/* Mengatur semua elemen agar tidak memiliki margin dan padding bawaan */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box; /* Agar ukuran elemen lebih mudah diatur */
+    font-family:Arial, Helvetica, sans-serif; /* Menggunakan font Arial */
+}
+
+/* Mengatur tampilan dasar halaman */
+body{
+    background:#f4efe8; /* Warna latar belakang */
+    color:#2B211D; /* Warna teks */
+    line-height:1.6; /* Jarak antar baris */
+}
+
+/* Menghilangkan garis bawah pada link */
+a{
+    text-decoration:none;
+    color:inherit; /* Warna mengikuti elemen induk */
+}
+
+/* Mengatur gambar agar memenuhi wadah */
+img{
+    width:100%;
+    display:block;
+}
+
+/* Bagian navbar */
+nav{
+    width:100%;
+    padding:18px 8%; /* Jarak dalam navbar */
+    background:#2B211D; /* Warna navbar */
+    display:flex;
+    justify-content:space-between; /* Logo kiri, menu kanan */
+    align-items:center;
+    position:sticky; /* Navbar tetap di atas saat scroll */
+    top:0;
+    z-index:999;
+}
+
+/* Logo pada navbar */
+.nav-logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#F5E9DC;
+}
+
+/* Warna khusus pada bagian span logo */
+.nav-logo span{
+    color:#D97745;
+}
+
+/* Tempat menu navbar */
+.nav-links{
+    display:flex;
+    gap:24px; /* Jarak antar menu */
+}
+
+/* Tampilan link menu */
+.nav-links a{
+    color:#ddd;
+    font-size:15px;
+    transition:0.3s; /* Efek halus saat hover */
+}
+
+/* Warna menu saat disentuh atau aktif */
+.nav-links a:hover,
+.nav-links .active{
+    color:#D97745;
+}
+
+/* Pembungkus seluruh halaman */
+.page-wrapper{
+    width:100%;
+}
+
+/* Bagian hero atau banner utama */
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+    url('foto1.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 20px 80px;
+}
+
+/* Isi teks pada hero */
+.hero-content{
+    max-width:700px;
+    color:white;
+}
+
+/* Label kecil pada hero */
+.hero-badge{
+    display:inline-block;
+    background:#D97745;
+    color:white;
+    padding:8px 18px;
+    border-radius:20px;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+/* Teks kecil di atas judul */
+.hero-eyebrow{
+    color:#f0d5c2;
+    font-size:15px;
+}
+
+/* Judul utama hero */
+.hero-title{
+    font-size:55px;
+    margin:20px 0;
+    line-height:1.2;
+}
+
+/* Warna khusus pada kata tertentu */
+.hero-title em{
+    color:#D97745;
+    font-style:normal;
+}
+
+/* Deskripsi hero */
+.hero-sub{
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+/* Tombol utama dan tombol outline */
+.btn-primary,
+.btn-outline{
+    padding:12px 24px;
+    border-radius:8px;
+    display:inline-block;
+    margin:6px;
+    transition:0.3s;
+    font-size:15px;
+}
+
+/* Tombol utama */
+.btn-primary{
+    background:#D97745;
+    color:white;
+}
+
+/* Efek hover tombol utama */
+.btn-primary:hover{
+    background:#bf6438;
+}
+
+/* Tombol dengan garis tepi */
+.btn-outline{
+    border:1px solid #fff;
+    color:white;
+}
+
+/* Efek hover tombol outline */
+.btn-outline:hover{
+    background:white;
+    color:#2B211D;
+}
+
+/* Bagian statistik */
+.stats-row{
+    margin-top:45px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+/* Kotak statistik */
+.stat-item{
+    background:rgba(255,255,255,0.1);
+    padding:15px 20px;
+    border-radius:10px;
+    min-width:170px;
+}
+
+/* Angka statistik */
+.stat-num{
+    font-size:20px;
+    font-weight:bold;
+    color:#D97745;
+}
+
+/* Keterangan statistik */
+.stat-label{
+    font-size:13px;
+    color:#ddd;
+}
+
+/* Bagian section */
+.section{
+    padding:80px 8%;
+}
+
+/* Label section */
+.section-label{
+    color:#D97745;
+    font-size:14px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+/* Judul section */
+.section-title{
+    font-size:38px;
+    margin:12px 0 40px;
+}
+
+/* Warna khusus pada judul */
+.section-title em{
+    color:#D97745;
+    font-style:normal;
+}
+
+/* Grid untuk kartu berita */
+.cards-grid,
+.dest-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+/* Tampilan kartu */
+.card,
+.dest-card{
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+    position:relative;
+}
+
+/* Efek saat kartu disentuh */
+.card:hover,
+.dest-card:hover{
+    transform:translateY(-4px);
+}
+
+/* Gambar pada kartu */
+.card-img{
+    height:220px;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+/* Label kategori pada kartu */
+.card-tag{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#D97745;
+    color:white;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* Isi kartu */
+.card-body{
+    padding:22px;
+}
+
+/* Judul kartu */
+.card-title,
+.dest-name{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+/* Deskripsi kartu */
+.card-desc,
+.dest-desc{
+    font-size:14px;
+    color:#666;
+}
+
+/* Informasi tambahan kartu */
+.card-meta{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:#777;
+}
+
+/* Tinggi kartu destinasi */
+.dest-card{
+    height:420px;
+}
+
+/* Mengatur gambar destinasi */
+.dest-card img{
+    height:100%;
+    object-fit:cover;
+}
+
+/* Efek gelap pada gambar */
+.dest-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+/* Informasi pada kartu destinasi */
+.dest-info{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    right:20px;
+    color:white;
+    z-index:2;
+}
+
+/* Lokasi destinasi */
+.dest-loc{
+    font-size:13px;
+    margin-bottom:10px;
+    color:#ddd;
+}
+
+/* Badge kategori destinasi */
+.dest-badge{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#D97745;
+    color:white;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:12px;
+    z-index:2;
+}
+
+/* Header halaman */
+.dest-header{
+    text-align:center;
+    padding:70px 20px 50px;
+}
+
+/* Deskripsi header */
+.dest-header p{
+    max-width:700px;
+    margin:0 auto;
+    color:#666;
+}
+
+/* Bagian kategori, informasi destinasi, dan daftar rempah */
+.kategori-grid,
+.dest-info-grid,
+.rempah-list{
+    display:grid; /* Menggunakan layout grid */
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); /* Menyesuaikan jumlah kolom otomatis */
+    gap:22px; /* Jarak antar kotak */
+}
+
+/* Kotak kategori, info destinasi, dan rempah */
+.kategori-item,
+.dest-info-card,
+.rempah-item{
+    background:white; /* Warna latar putih */
+    padding:28px 22px; /* Jarak isi ke tepi */
+    border-radius:14px; /* Membuat sudut membulat */
+    text-align:center; /* Teks rata tengah */
+    box-shadow:0 2px 8px rgba(0,0,0,0.06); /* Bayangan tipis */
+}
+
+/* Ikon kategori dan info */
+.kategori-icon,
+.dest-info-icon,
+.rempah-emoji{
+    font-size:35px; /* Ukuran ikon */
+    margin-bottom:15px; /* Jarak bawah */
+}
+
+/* Judul kategori dan rempah */
+.kategori-title,
+.rempah-name{
+    font-size:18px; /* Ukuran judul */
+    font-weight:bold; /* Teks tebal */
+    margin-bottom:10px;
+}
+
+/* Deskripsi kategori dan informasi */
+.kenapa-desc,
+.dest-info-card p,
+.rempah-asal{
+    font-size:14px;
+    color:#666; /* Warna abu-abu */
+}
+
+/* Layout bagian kontak */
+/* Bagian untuk menampung semua informasi kontak */
+.kontak-layout{
+    max-width:800px; /* batas lebar */
+    margin:40px auto; /* posisi tengah */
+    display:flex;
+    flex-direction:column; /* susun ke bawah */
+    gap:20px; /* jarak antar box */
+}
+
+/* Kotak informasi kontak */
+/* Box alamat, telepon, email, dll */
+.kontak-box{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    border-left:5px solid #D97745; /* garis samping */
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+/* Ikon kontak */
+.kontak-icon{
+    font-size:28px;
+}
+
+/* Judul pada kontak */
+.kontak-box h4{
+    margin-bottom:6px;
+}
+
+/* Bagian footer */
+footer{
+    background:#2B211D; /* Warna latar footer */
+    color:#F5E9DC; /* Warna teks */
+    text-align:center; /* Teks rata tengah */
+    padding:35px 20px;
+    margin-top:60px;
+}
+
+/* Teks terakhir pada footer */
+footer p:last-child{
+    color:#b8b8b8;
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* Tampilan saat layar maksimal 900px */
+@media(max-width:900px){
+
+    /* Memperkecil judul hero */
+    .hero-title{
+        font-size:40px;
+    }
+
+    /* Layout kontak menjadi 1 kolom */
+    .upload-layout{
+        grid-template-columns:1fr;
+    }
+
+    /* Mengurangi jarak menu navbar */
+    .nav-links{
+        gap:14px;
+    }
+}
+
+/* Tampilan saat layar maksimal 700px */
+@media(max-width:700px){
+
+    /* Navbar menjadi vertikal */
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    /* Menu navbar bisa turun ke bawah */
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    /* Tinggi hero menyesuaikan isi */
+    .hero{
+        height:auto;
+        padding:100px 20px;
+    }
+
+    /* Judul hero diperkecil */
+    .hero-title{
+        font-size:34px;
+    }
+
+    /* Judul section diperkecil */
+    .section-title{
+        font-size:28px;
+    }
+}
+
+/* =========================================
+   HALAMAN UPLOAD BERITA
+========================================= */
+
+/* Pembungkus form upload */
+.upload-layout{
+    max-width:800px; /* batas lebar form */
+    margin:40px auto; /* posisi di tengah */
+}
+
+/* Kotak utama form */
+.upload-form{
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* Jarak setiap bagian form */
+.upload-group{
+    margin-bottom:20px;
+}
+
+/* Judul setiap input */
+.upload-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#2B211D;
+}
+
+/* Input teks, email, dan select */
+.upload-group input,
+.upload-group select,
+.upload-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #d6d6d6;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+/* Efek ketika diklik */
+.upload-group input:focus,
+.upload-group select:focus,
+.upload-group textarea:focus{
+    border-color:#D97745;
+}
+
+/* Area isi berita */
+.upload-group textarea{
+    height:180px;
+    resize:vertical;
+}
+
+/* Upload gambar */
+.upload-group input[type="file"]{
+    padding:10px;
+    background:#fafafa;
+}
+
+/* Tombol kirim berita */
+.upload-btn{
+    width:100%;
+    background:#D97745;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* Efek hover tombol */
+.upload-btn:hover{
+    background:#bf6438;
+}
+
+/* Kotak informasi tambahan */
+.upload-note{
+    background:#fff8f2;
+    border-left:4px solid #D97745;
+    padding:15px;
+    margin-bottom:25px;
+    border-radius:8px;
+    color:#555;
+    font-size:14px;
+}
